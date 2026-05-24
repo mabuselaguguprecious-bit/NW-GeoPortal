@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>North West Regional GeoPortal | Council for Geoscience SDI Project</title>
+<style>
+:root {
+  --bg:#06101b; --bg2:#0b1b2b; --panel:#0e2238; --panel2:#132b46; --cyan:#05c7f2; --blue:#2e8cff;
+  --text:#fff; --muted:#9fb3cc; --line:rgba(255,255,255,.1); --green:#1aa34a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+html{scroll-behavior:smooth}
+.topbar{height:40px;background:#030913;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 32px;color:#9eb2c8;font-size:14px}
+.nav{height:82px;background:#07111d;display:flex;justify-content:space-between;align-items:center;padding:0 40px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#2365ff);display:grid;place-items:center;font-size:24px;font-weight:900}
+.brand h2{font-size:18px;margin:0;line-height:1}
+.brand p{margin:4px 0 0;color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:800}
+.links{display:flex;gap:12px}
+.links a{text-decoration:none;color:#b9c7d9;font-weight:700;padding:19px 20px}
+.links a:hover,.links a.active{background:#092b3c;color:var(--cyan);border-bottom:3px solid var(--cyan)}
+.hero{min-height:610px;display:flex;align-items:center;padding:70px 55px;background:
+linear-gradient(90deg,rgba(5,12,20,.92),rgba(5,12,20,.62),rgba(5,12,20,.35)),
+linear-gradient(rgba(5,12,20,.75),rgba(5,12,20,.55)), url('assets/cover.jpg'); background-size:cover; background-position:center;
+position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 224px);opacity:.6}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:10px 20px;border:1px solid rgba(5,199,242,.45);border-radius:999px;background:rgba(5,199,242,.1);color:var(--cyan);font-weight:900;letter-spacing:3px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+h1{font-size:72px;line-height:1.05;margin:32px 0 22px;letter-spacing:-3px}
+h1 span{display:block;background:linear-gradient(90deg,var(--cyan),#6078ff);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:21px;color:#e1e8f2;line-height:1.55;max-width:780px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;padding:17px 27px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#246cff);color:#fff;text-decoration:none;font-weight:900}
+.btn.secondary{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.2)}
+section{padding:70px 8vw}
+.kicker{color:var(--cyan);letter-spacing:3px;font-size:13px;font-weight:900}
+h2{font-size:38px;margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:linear-gradient(180deg,var(--panel),#0a1a2b);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:22px}
+.card p{color:var(--muted);line-height:1.55}
+.mapbox{background:#07111d;border:1px solid var(--line);border-radius:22px;padding:18px}
+iframe{width:100%;height:82vh;min-height:630px;border:none;border-radius:16px;background:white}
+.search{width:100%;padding:20px;border-radius:12px;border:1px solid rgba(61,133,220,.35);background:#0e2540;color:white;font-size:17px;margin:0 0 35px}
+.meta-card{border:1px solid #064e73;border-radius:14px;background:#071725;margin-bottom:16px;overflow:hidden}
+.meta-card.open{border-color:#086b9c}
+.meta-top{display:flex;gap:18px;align-items:center;padding:20px 25px;background:#0f2540}
+.doc-icon{width:50px;height:50px;border-radius:12px;background:#123765;display:grid;place-items:center;color:#58a8ff;font-size:24px}
+.meta-title-area{flex:1}
+.meta-badges{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cat{border:1px solid #226de0;color:#58a8ff;border-radius:5px;padding:4px 10px;font-size:12px;font-weight:900}
+.code{color:#50657e;font-size:12px}
+.access{background:var(--green);color:#eaffef;border-radius:5px;padding:5px 10px;font-size:12px;font-weight:900}
+.meta-card h3{margin:0;font-size:20px}
+.type{margin:6px 0 0;color:#7d91aa;font-size:14px}
+.chev{font-size:24px;color:#8094aa}
+.desc{font-size:18px;line-height:1.55;padding:26px 25px 14px;margin:0}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:12px 25px 20px}
+.meta-grid div{background:#111f32;border-radius:9px;padding:14px}
+.meta-grid small{display:block;color:#6f8199;letter-spacing:2px;font-size:11px;margin-bottom:10px}
+.meta-grid b{font-size:15px}
+.tags{padding:0 25px 25px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{border:1px solid #294968;background:#10263c;color:#bcd3eb;border-radius:999px;padding:7px 12px;font-size:12px}
+.download{display:inline-block;margin-top:10px;background:#1fa7ff;color:white;text-decoration:none;border-radius:9px;padding:12px 18px;font-weight:900}
+footer{background:#030913;border-top:1px solid var(--line);padding:35px;color:#9eb2c8;text-align:center}
+@media(max-width:900px){.topbar{display:none}.nav{height:auto;flex-direction:column;align-items:flex-start;padding:20px}.links{flex-wrap:wrap}h1{font-size:48px}section{padding:45px 22px}.meta-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>North West Regional GeoPortal · Council for Geoscience South Africa</div><div>info@geoscience.org.za &nbsp;&nbsp; +27 12 841 1911</div></div>
+<nav class="nav">
+  <div class="brand"><div class="logo">◎</div><div><h2>NW GeoPortal</h2><p>COUNCIL FOR GEOSCIENCE</p></div></div>
+  <div class="links"><a class="active" href="#home">Home</a><a href="#map">Map Viewer</a><a href="#datasets">Datasets</a><a href="#metadata">Metadata</a><a href="#services">Services</a><a href="#downloads">Downloads</a><a href="#contact">Contact</a></div>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="pill"><span class="dot"></span> North West Province · South Africa</div>
+    <h1>North West Regional <span>GeoPortal</span></h1>
+    <p>A Spatial Data Infrastructure for discovering, visualising and downloading geoscience datasets for the North West province of South Africa. Data powered by the Council for Geoscience.</p>
+    <div class="btns"><a class="btn" href="#map">▣ Launch Map Viewer</a><a class="btn secondary" href="#datasets">▤ Browse Datasets</a></div>
+  </div>
+</header>
+<section id="gallery">
+  
+  
+
+
+
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="assets/topography.webp" alt="Topography"/>
+      
+    </div>
+
+    <div class="gallery-card">
+      <img src="assets/volcano.webp" alt="Volcano"/>
+      
+    </div>
+
+    <div class="gallery-card">
+      <img src="assets/water.webp" alt="Hydrology"/>
+      
+    </div>
+
+    <div class="gallery-card">
+      <img src="assets/desert.jpg" alt="Geology"/>
+      
+    </div>
+  </div>
+</section>
+
+<section id="datasets">
+  <div class="kicker">DATA CATALOGUE</div><h2>North West Geoscience Datasets</h2>
+  <div class="grid">
+    <div class="card"><h3>Geology</h3><p>Regional geological formations, polygons, outcrops, structural points and tectonic line datasets.</p></div>
+    <div class="card"><h3>Geochemistry</h3><p>Geochemical reports and resources for North West Province.</p></div>
+    <div class="card"><h3>Geophysics</h3><p>Geophysical maps, surveys and reports for regional analysis.</p></div>
+    <div class="card"><h3>Mineral Resources</h3><p>Mineral occurrence and resource information supporting exploration and planning.</p></div>
+  </div>
+</section>
+<section id="map">
+  <div class="kicker">INTERACTIVE WEB MAP</div><h2>Map Viewer</h2>
+  <div class="mapbox"><iframe src="map/qgis2web_2026_05_22-19_04_41_086791/index.html"></iframe></div>
+</section>
+<section id="metadata">
+  <div class="kicker">METADATA CATALOGUE</div><h2>Dataset Metadata Records</h2>
+  
+
+<input class="search" placeholder="⌕  Search metadata records or keywords..." onkeyup="filterWebmapMetadata(this.value)" />
+<div class="webmap-metadata-list">
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">GEOLOGY</span>
+            
+            
+          </div>
+          <h3>NW Geological Polygon</h3>
+          <p class="type">Geometry: MultiPolygon · Features: 5354</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Geological layer used to display mapped formations, lithological units and geological features in the North West web map.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW Geological Polygon</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiPolygon</b></div>
+          <div><small>FEATURE COUNT</small><b>5354</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_Geological_Polygon_Clip_1.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">GEOLOGY</span>
+            
+            
+          </div>
+          <h3>NW isolines</h3>
+          <p class="type">Geometry: MultiLineString · Features: 220</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Isoline layer used to represent continuous mapped geological or geoscientific values in the web map.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW isolines</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiLineString</b></div>
+          <div><small>FEATURE COUNT</small><b>220</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_isolines_Clip_2.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">MINERAL RESOURCES</span>
+            
+            
+          </div>
+          <h3>NW mineralpoints</h3>
+          <p class="type">Geometry: MultiPoint · Features: 816</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Mineral resource layer used to display mineral occurrence or resource information within the North West GeoPortal.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW mineralpoints</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiPoint</b></div>
+          <div><small>FEATURE COUNT</small><b>816</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_mineralpoints_Clip_3.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">GEOLOGY</span>
+            
+            
+          </div>
+          <h3>NW outcrop</h3>
+          <p class="type">Geometry: MultiPolygon · Features: 1255</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Outcrop layer used to show mapped geological exposure areas within the North West study area.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW outcrop</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiPolygon</b></div>
+          <div><small>FEATURE COUNT</small><b>1255</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_outcrop_Clip_4.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">GEOLOGY</span>
+            
+            
+          </div>
+          <h3>NW structuralpoints</h3>
+          <p class="type">Geometry: MultiPoint · Features: 330</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Structural point layer used to represent geological measurements and structural observations in the web map.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW structuralpoints</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiPoint</b></div>
+          <div><small>FEATURE COUNT</small><b>330</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_structuralpoints_Clip_5.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">GEOLOGY</span>
+            
+            
+          </div>
+          <h3>NW tectoniclines</h3>
+          <p class="type">Geometry: MultiLineString · Features: 11679</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Tectonic line layer used to represent regional structural geology features in the interactive web map.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>NW tectoniclines</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiLineString</b></div>
+          <div><small>FEATURE COUNT</small><b>11679</b></div>
+          <div><small>WEB MAP FILE</small><b>NW_tectoniclines_Clip_6.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+
+    <article class="webmap-meta-card">
+      <div class="webmap-meta-header">
+        <div class="doc-icon">▧</div>
+        <div class="webmap-title">
+          <div class="meta-badges">
+            <span class="cat">BOUNDARY</span>
+            
+            
+          </div>
+          <h3>south africa Province level 1</h3>
+          <p class="type">Geometry: MultiPolygon · Features: 1</p>
+        </div>
+      </div>
+      <div class="webmap-body">
+        <p>Administrative boundary layer used to define the North West study area and provide spatial context for the GeoPortal.
+<p class="summary-text">
+<strong>Summary:</strong> This layer forms part of the North West Regional GeoPortal dataset catalogue. It supports spatial discovery, map visualization and regional interpretation of geoscientific information within the North West Province.
+</p>
+<p class="credits-text">
+<strong>Credits:</strong> Original geoscientific data source: Council for Geoscience South Africa. Data processing, clipping, web map preparation and GeoPortal structuring completed for the University of Cape Town SDI project.
+</p>
+</p>
+        <div class="meta-grid">
+          <div><small>LAYER NAME</small><b>south africa Province level 1</b></div>
+          <div><small>SOURCE</small><b>Council for Geoscience South Africa; processed for the North West Regional GeoPortal</b></div>
+          <div><small>DATA TYPE</small><b>MultiPolygon</b></div>
+          <div><small>FEATURE COUNT</small><b>1</b></div>
+          <div><small>WEB MAP FILE</small><b>south_africa_Province_level_1_7.js</b></div>
+          <div><small>STATUS</small><b>Displayed in GeoPortal</b></div>
+        </div>
+        <div class="tags">
+
+
+
+
+
+
+</div>
+      </div>
+    </article>
+    
+</div>
+<section id="services">
+  <div class="kicker">SDI SERVICES</div><h2>Spatial Data Services</h2>
+  <div class="grid"><div class="card"><h3>WMS Services</h3><p>Web Map Services support visualization of spatial layers through online map clients.</p></div><div class="card"><h3>WFS Services</h3><p>Web Feature Services support access to vector features for analysis and reuse.</p></div><div class="card"><h3>Metadata Catalogue</h3><p>Metadata records support discovery, understanding and responsible use of datasets.</p></div></div>
+</section>
+<section id="downloads">
+  <div class="kicker">DOWNLOADS</div><h2>Downloadable Resources</h2>
+  <div class="grid">
+    <div class="card"><h3>NW Geochemistry</h3><p>Geochemical resources for North West Province.</p><a class="download" href="downloads/NW_Geochemistry.zip" download>Download</a></div>
+    <div class="card"><h3>NW Geology</h3><p>Geology datasets and mapped formations.</p><a class="download" href="downloads/NW_Geology.zip" download>Download</a></div>
+    <div class="card"><h3>NW GeoPhysics</h3><p>Geophysical maps, surveys and reports.</p><a class="download" href="downloads/NW_GeoPhysics.zip" download>Download</a></div>
+    <div class="card"><h3>NW Mineral Resources</h3><p>Mineral resources datasets for the province.</p><a class="download" href="downloads/NW_Mineral_Resources.zip" download>Download</a></div>
+  </div>
+</section>
+<section id="contact"><div class="kicker">CONTACT</div><h2>Council for Geoscience South Africa</h2><div class="card"><p>Email: info@geoscience.org.za<br>University of Cape Town · SDI Project 2026</p></div></section>
+
+
+
+<style>
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+margin-top:25px;
+}
+.gallery-card{
+background:#0d2238;
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+overflow:hidden;
+}
+.gallery-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+}
+.gallery-card h3{
+padding:18px;
+margin:0;
+font-size:20px;
+}
+</style>
+
+<section id="disclaimer">
+  <div style="font-size:11px;letter-spacing:3px;color:#6f8aa6;margin-bottom:10px;">ACADEMIC DISCLAIMER</div>
+
+  <div class="disclaimer-box">
+    <p>
+This GeoPortal was developed as a University of Cape Town academic SDI project and is NOT an official Council for Geoscience South Africa website.
+</p>
+
+<p>
+All datasets and geoscience resources are used for educational and demonstration purposes only.
+</p>
+  </div>
+</section>
+
+<style>
+#disclaimer{
+padding-top:30px;
+}
+
+.disclaimer-box{
+background:linear-gradient(180deg,#0d2238,#091827);
+border:1px solid rgba(255,255,255,.08);
+border-left:5px solid #19c2ff;
+padding:30px;
+border-radius:18px;
+line-height:1.8;
+font-size:17px;
+color:#d7e3ef;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.hero{
+backdrop-filter: blur(2px);
+}
+
+.card,.meta-card,.gallery-card{
+transition:all .25s ease;
+}
+
+.card:hover,.meta-card:hover,.gallery-card:hover{
+transform:translateY(-4px);
+box-shadow:0 25px 50px rgba(0,0,0,.35);
+}
+
+.download{
+transition:all .2s ease;
+}
+
+.download:hover,.btn:hover{
+transform:scale(1.03);
+opacity:.95;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#1d8dff;
+border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#06101b;
+}
+</style>
+<footer>North West Regional GeoPortal | University of Cape Town | Spatial Data Infrastructure Project 2026</footer>
+
+<style>
+.hero h1{
+text-shadow:0 8px 30px rgba(0,0,0,.45);
+}
+
+.hero p{
+text-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+
+.gallery-card img{
+transition:transform .4s ease;
+}
+
+.gallery-card:hover img{
+transform:scale(1.05);
+}
+
+.meta-card{
+backdrop-filter:blur(3px);
+}
+
+.disclaimer-box{
+font-size:16px;
+}
+
+.card p,.meta-card p{
+font-size:15px;
+}
+
+footer{
+font-size:14px;
+letter-spacing:.5px;
+}
+</style>
+
+<style>
+.disclaimer-box{
+font-size:14px !important;
+line-height:1.6 !important;
+padding:22px !important;
+}
+
+#disclaimer h2{
+font-size:52px;
+margin-bottom:18px;
+}
+
+#gallery p{
+font-size:15px;
+color:#a7bfd8;
+}
+
+.gallery-card h3{
+font-size:16px;
+line-height:1.4;
+}
+</style>
+
+<style>
+#disclaimer{
+margin-top:60px;
+padding-top:10px !important;
+padding-bottom:10px !important;
+opacity:.78;
+}
+
+.disclaimer-box{
+font-size:12px !important;
+padding:16px 18px !important;
+max-width:780px;
+background:#071523 !important;
+border-left:2px solid #1fb8ff !important;
+}
+
+.disclaimer-box p{
+margin:8px 0;
+}
+</style>
+
+<style>
+#gallery{
+padding-top:10px !important;
+padding-bottom:20px !important;
+}
+
+.gallery-grid{
+gap:0 !important;
+}
+
+.gallery-card{
+border-radius:0 !important;
+border:none !important;
+background:transparent !important;
+box-shadow:none !important;
+overflow:hidden;
+}
+
+.gallery-card h3{
+display:none !important;
+}
+
+.gallery-card img{
+height:230px !important;
+border-radius:0 !important;
+filter:brightness(.92);
+}
+
+.gallery-card:hover img{
+transform:scale(1.02);
+}
+
+#disclaimer{
+margin-top:40px !important;
+padding-top:0 !important;
+}
+
+.disclaimer-box{
+max-width:620px !important;
+font-size:11px !important;
+opacity:.72;
+}
+
+footer{
+margin-top:10px;
+}
+</style>
+
+<style>
+#gallery{
+padding:0 !important;
+margin:0 0 30px 0 !important;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:0 !important;
+}
+
+.gallery-card img{
+height:160px !important;
+object-fit:cover;
+}
+
+@media(max-width:900px){
+.gallery-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+</style>
+
+<style>
+#metadata{
+background:#06101b !important;
+}
+
+#metadata .meta-card{
+max-width:1160px;
+margin:18px auto !important;
+border-radius:14px !important;
+background:#112746 !important;
+border:1px solid rgba(46,140,255,.28) !important;
+overflow:hidden !important;
+}
+
+#metadata .meta-card .desc,
+#metadata .meta-card .meta-grid,
+#metadata .meta-card .tags{
+display:none !important;
+}
+
+#metadata .meta-card .meta-top{
+padding:20px 26px !important;
+background:#112746 !important;
+}
+
+#metadata .meta-card h3{
+font-size:18px !important;
+margin-top:6px !important;
+}
+
+#metadata .meta-card .type{
+font-size:13px !important;
+color:#667a96 !important;
+}
+
+#metadata .doc-icon{
+width:52px !important;
+height:52px !important;
+border-radius:12px !important;
+}
+
+#metadata .search{
+max-width:1160px !important;
+display:block !important;
+margin:0 auto 35px auto !important;
+}
+
+#metadata .chev{
+font-size:22px !important;
+color:#7b8da3 !important;
+}
+
+#metadata .access{
+background:#149442 !important;
+}
+
+#metadata .cat{
+color:#3e98ff !important;
+border-color:#245b9a !important;
+}
+</style>
+
+<style>
+.metadata-list{
+  max-width:1160px;
+  margin:0 auto;
+}
+.meta-card{
+  margin:18px 0 !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+  background:#102746 !important;
+  border:1px solid rgba(46,140,255,.35) !important;
+}
+.meta-summary{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:#102746;
+  color:white;
+  border:0;
+  padding:20px 26px;
+  text-align:left;
+  cursor:pointer;
+}
+.meta-summary:hover{
+  background:#153154;
+}
+.meta-details{
+  display:none;
+  padding:24px;
+  background:#071523;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.meta-card.open .meta-details{
+  display:block;
+}
+.meta-card.open .chev{
+  transform:rotate(180deg);
+}
+.chev{
+  margin-left:auto;
+  transition:.2s ease;
+}
+.tags span{
+  display:inline-block;
+  margin:5px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#10263c;
+  border:1px solid #294968;
+  color:#bcd3eb;
+  font-size:12px;
+}
+.meta-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin:20px 0;
+}
+.meta-grid div{
+  background:#111f32;
+  border-radius:9px;
+  padding:14px;
+}
+.meta-grid small{
+  display:block;
+  color:#6f8199;
+  letter-spacing:2px;
+  font-size:11px;
+  margin-bottom:10px;
+}
+</style>
+
+<script>
+function toggleMeta(button){
+  const card = button.closest('.meta-card');
+  card.classList.toggle('open');
+}
+function filterMetadata(value){
+  value = value.toLowerCase();
+  document.querySelectorAll('.meta-card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(value) ? '' : 'none';
+  });
+}
+</script>
+
+<style>
+.meta-details{
+  display:block !important;
+}
+.meta-card .chev{
+  display:none !important;
+}
+.meta-summary{
+  cursor:default !important;
+}
+.meta-summary:hover{
+  background:#102746 !important;
+}
+.meta-card{
+  margin-bottom:26px !important;
+}
+</style>
+
+<script>
+function toggleMeta(button){
+  return false;
+}
+</script>
+
+<style>
+.webmap-metadata-list{
+  max-width:1160px;
+  margin:0 auto;
+}
+.webmap-meta-card{
+  background:#071523;
+  border:1px solid rgba(46,140,255,.35);
+  border-radius:14px;
+  margin:24px 0;
+  overflow:hidden;
+  box-shadow:0 18px 45px rgba(0,0,0,.20);
+}
+.webmap-meta-header{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:20px 26px;
+  background:#102746;
+}
+.webmap-title h3{
+  margin:6px 0 4px;
+  font-size:20px;
+}
+.webmap-body{
+  padding:24px 26px 28px;
+}
+.webmap-body p{
+  font-size:17px;
+  line-height:1.6;
+  color:#eef6ff;
+}
+.webmap-body .tags{
+  margin-top:16px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.webmap-body .tags span{
+  border:1px solid #294968;
+  background:#10263c;
+  color:#bcd3eb;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:12px;
+}
+#metadata .search{
+  max-width:1160px;
+  display:block;
+  margin:0 auto 35px auto;
+}
+</style>
+
+<script>
+function filterWebmapMetadata(value){
+  value = value.toLowerCase();
+  document.querySelectorAll('.webmap-meta-card').forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(value) ? '' : 'none';
+  });
+}
+</script>
+
+<style>
+.summary-text, .credits-text{
+  color:#d9eaff;
+  font-size:15px !important;
+  line-height:1.65;
+  margin:12px 0;
+}
+.credits-text{
+  color:#b7cce2;
+}
+.webmap-body .tags span{
+  text-transform:lowercase;
+}
+</style>
+</body></html>
